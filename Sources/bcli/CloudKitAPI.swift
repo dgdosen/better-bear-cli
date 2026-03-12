@@ -240,7 +240,7 @@ struct CloudKitAPI {
             let existingTags = try await queryTags()
             var tagMap: [String: String] = [:] // title -> recordName
             for record in existingTags {
-                if let t = record.fields["title"]?.value.stringValue {
+                if let t = record.fields?["title"]?.value.stringValue {
                     tagMap[t] = record.recordName
                 }
             }
@@ -289,7 +289,7 @@ struct CloudKitAPI {
         if let firstLine = lines.first, firstLine.hasPrefix("# ") {
             title = String(firstLine.dropFirst(2))
         } else {
-            title = record.fields["title"]?.value.stringValue ?? ""
+            title = record.fields?["title"]?.value.stringValue ?? ""
         }
 
         // Build subtitle from first non-title, non-tag, non-empty line
@@ -298,7 +298,7 @@ struct CloudKitAPI {
         }) ?? ""
 
         // Increment vector clock
-        let existingClock = record.fields["vectorClock"]?.value.stringValue ?? ""
+        let existingClock = record.fields?["vectorClock"]?.value.stringValue ?? ""
         let newClock = incrementVectorClock(existingClock)
 
         // Count TODO items to keep CloudKit metadata accurate
@@ -382,7 +382,7 @@ struct CloudKitAPI {
     func trashNote(record: CKRecord) async throws -> CKRecord {
         let now = Int64(Date().timeIntervalSince1970 * 1000)
         let newClock = incrementVectorClock(
-            record.fields["vectorClock"]?.value.stringValue ?? ""
+            record.fields?["vectorClock"]?.value.stringValue ?? ""
         )
 
         let fields: [String: AnyCodableValue] = [
@@ -616,11 +616,11 @@ struct CloudKitAPI {
 
         let term = searchTerm.lowercased()
         return allRecords.filter { record in
-            if let title = record.fields["title"]?.value.stringValue,
+            if let title = record.fields?["title"]?.value.stringValue,
                title.lowercased().contains(term) {
                 return true
             }
-            if let tags = record.fields["tagsStrings"]?.value.arrayValue {
+            if let tags = record.fields?["tagsStrings"]?.value.arrayValue {
                 for tag in tags {
                     if let t = tag.stringValue, t.lowercased().contains(term) {
                         return true

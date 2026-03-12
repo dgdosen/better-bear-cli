@@ -33,7 +33,7 @@ struct EditNote: ParsableCommand {
 
             // Get current text content
             let currentText: String
-            if let textADP = record.fields["textADP"]?.value.stringValue {
+            if let textADP = record.fields?["textADP"]?.value.stringValue {
                 currentText = textADP
             } else if let assetURL = BearNote(from: record).textAssetURL {
                 currentText = try await api.downloadAsset(url: assetURL)
@@ -117,7 +117,7 @@ struct EditNote: ParsableCommand {
         // Search by uniqueIdentifier
         let allRecords = try await api.queryAllNotes()
         guard let found = allRecords.first(where: {
-            $0.fields["uniqueIdentifier"]?.value.stringValue == noteID
+            $0.fields?["uniqueIdentifier"]?.value.stringValue == noteID
         }) else {
             throw BearCLIError.noteNotFound(noteID)
         }

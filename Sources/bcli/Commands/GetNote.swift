@@ -37,7 +37,7 @@ struct GetNote: ParsableCommand {
                 )
 
                 guard let found = allRecords.first(where: {
-                    $0.fields["uniqueIdentifier"]?.value.stringValue == noteID
+                    $0.fields?["uniqueIdentifier"]?.value.stringValue == noteID
                 }) else {
                     throw BearCLIError.noteNotFound(noteID)
                 }
@@ -54,7 +54,7 @@ struct GetNote: ParsableCommand {
 
             // Get note text: prefer textADP (inline string), fall back to text asset
             var noteText = ""
-            if let textADP = record.fields["textADP"]?.value.stringValue {
+            if let textADP = record.fields?["textADP"]?.value.stringValue {
                 noteText = textADP
             } else if let assetURL = note.textAssetURL {
                 noteText = try await api.downloadAsset(url: assetURL)

@@ -54,7 +54,7 @@ struct ExportNotes: ParsableCommand {
 
                 // Get text: prefer textADP (inline), fall back to text asset
                 let text: String
-                if let textADP = record.fields["textADP"]?.value.stringValue {
+                if let textADP = record.fields?["textADP"]?.value.stringValue {
                     text = textADP
                 } else if let assetURL = note.textAssetURL {
                     do { text = try await api.downloadAsset(url: assetURL) }

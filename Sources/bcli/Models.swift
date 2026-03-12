@@ -79,7 +79,7 @@ struct CKRecordLookupResponse: Decodable {
 struct CKRecord: Decodable {
     let recordName: String
     let recordType: String?
-    let fields: [String: CKRecordField]
+    let fields: [String: CKRecordField]?
     let recordChangeTag: String?
     let created: CKTimestamp?
     let modified: CKTimestamp?
@@ -195,43 +195,43 @@ struct BearNote {
 
     init(from record: CKRecord) {
         self.id = record.recordName
-        self.uniqueIdentifier = record.fields["uniqueIdentifier"]?.value.stringValue ?? record.recordName
-        self.title = record.fields["title"]?.value.stringValue ?? "(untitled)"
+        self.uniqueIdentifier = record.fields?["uniqueIdentifier"]?.value.stringValue ?? record.recordName
+        self.title = record.fields?["title"]?.value.stringValue ?? "(untitled)"
 
-        if let tagsArray = record.fields["tagsStrings"]?.value.arrayValue {
+        if let tagsArray = record.fields?["tagsStrings"]?.value.arrayValue {
             self.tags = tagsArray.compactMap { $0.stringValue }
         } else {
             self.tags = []
         }
 
-        self.pinned = record.fields["pinned"]?.value.intValue == 1
-        self.archived = record.fields["archived"]?.value.intValue == 1
-        self.trashed = record.fields["trashed"]?.value.intValue == 1
-        self.locked = record.fields["locked"]?.value.intValue == 1
-        self.todoCompleted = Int(record.fields["todoCompleted"]?.value.intValue ?? 0)
-        self.todoIncompleted = Int(record.fields["todoIncompleted"]?.value.intValue ?? 0)
+        self.pinned = record.fields?["pinned"]?.value.intValue == 1
+        self.archived = record.fields?["archived"]?.value.intValue == 1
+        self.trashed = record.fields?["trashed"]?.value.intValue == 1
+        self.locked = record.fields?["locked"]?.value.intValue == 1
+        self.todoCompleted = Int(record.fields?["todoCompleted"]?.value.intValue ?? 0)
+        self.todoIncompleted = Int(record.fields?["todoIncompleted"]?.value.intValue ?? 0)
 
-        if let ts = record.fields["sf_creationDate"]?.value.intValue {
+        if let ts = record.fields?["sf_creationDate"]?.value.intValue {
             self.creationDate = Date(timeIntervalSince1970: Double(ts) / 1000.0)
         } else {
             self.creationDate = nil
         }
 
-        if let ts = record.fields["sf_modificationDate"]?.value.intValue {
+        if let ts = record.fields?["sf_modificationDate"]?.value.intValue {
             self.modificationDate = Date(timeIntervalSince1970: Double(ts) / 1000.0)
         } else {
             self.modificationDate = nil
         }
 
         // Extract asset download URL from the text field
-        if let textDict = record.fields["text"]?.value.dictValue,
+        if let textDict = record.fields?["text"]?.value.dictValue,
            let url = textDict["downloadURL"]?.stringValue {
             self.textAssetURL = url
         } else {
             self.textAssetURL = nil
         }
 
-        self.hasFiles = record.fields["hasFiles"]?.value.intValue == 1
+        self.hasFiles = record.fields?["hasFiles"]?.value.intValue == 1
     }
 }
 
@@ -244,10 +244,10 @@ struct BearTag {
 
     init(from record: CKRecord) {
         self.id = record.recordName
-        self.title = record.fields["title"]?.value.stringValue ?? "(unknown)"
-        self.notesCount = Int(record.fields["notesCount"]?.value.intValue ?? 0)
-        self.pinned = record.fields["pinned"]?.value.intValue == 1
-        self.isRoot = record.fields["isRoot"]?.value.intValue == 1
+        self.title = record.fields?["title"]?.value.stringValue ?? "(unknown)"
+        self.notesCount = Int(record.fields?["notesCount"]?.value.intValue ?? 0)
+        self.pinned = record.fields?["pinned"]?.value.intValue == 1
+        self.isRoot = record.fields?["isRoot"]?.value.intValue == 1
     }
 }
 
