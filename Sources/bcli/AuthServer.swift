@@ -246,7 +246,7 @@ class AuthServer {
                                 containerIdentifier: 'iCloud.net.shinyfrog.bear',
                                 apiTokenAuth: {
                                     apiToken: 'ce59f955ec47e744f720aa1d2816a4e985e472d8b859b6c7a47b81fd36646307',
-                                    persist: false,
+                                    persist: true,
                                     signInButton: { id: 'apple-sign-in-button', theme: 'black' },
                                     signOutButton: { id: 'apple-sign-out-button' }
                                 },
