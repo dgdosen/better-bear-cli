@@ -29,7 +29,7 @@ struct TrashNote: ParsableCommand {
             } else {
                 let allRecords = try await api.queryAllNotes()
                 guard let found = allRecords.first(where: {
-                    $0.fields["uniqueIdentifier"]?.value.stringValue == noteID
+                    $0.fields?["uniqueIdentifier"]?.value.stringValue == noteID
                 }) else {
                     throw BearCLIError.noteNotFound(noteID)
                 }

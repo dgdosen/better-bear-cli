@@ -185,11 +185,11 @@ struct SyncEngine {
 
     /// Get note text from a CKRecord - tries textADP (inline) first, then asset download.
     func fetchNoteText(from record: CKRecord) async throws -> String {
-        if let textADP = record.fields["textADP"]?.value.stringValue {
+        if let textADP = record.fields?["textADP"]?.value.stringValue {
             return textADP
         }
 
-        if let textDict = record.fields["text"]?.value.dictValue,
+        if let textDict = record.fields?["text"]?.value.dictValue,
            let downloadURL = textDict["downloadURL"]?.stringValue {
             return try await api.downloadAsset(url: downloadURL)
         }

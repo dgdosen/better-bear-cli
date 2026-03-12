@@ -19,27 +19,27 @@ struct CachedNote: Codable {
 
     init(from record: CKRecord, text: String) {
         self.recordName = record.recordName
-        self.uniqueIdentifier = record.fields["uniqueIdentifier"]?.value.stringValue ?? record.recordName
-        self.title = record.fields["title"]?.value.stringValue ?? "(untitled)"
+        self.uniqueIdentifier = record.fields?["uniqueIdentifier"]?.value.stringValue ?? record.recordName
+        self.title = record.fields?["title"]?.value.stringValue ?? "(untitled)"
 
-        if let tagsArray = record.fields["tagsStrings"]?.value.arrayValue {
+        if let tagsArray = record.fields?["tagsStrings"]?.value.arrayValue {
             self.tags = tagsArray.compactMap { $0.stringValue }
         } else {
             self.tags = []
         }
 
-        self.pinned = record.fields["pinned"]?.value.intValue == 1
-        self.archived = record.fields["archived"]?.value.intValue == 1
-        self.trashed = record.fields["trashed"]?.value.intValue == 1
-        self.locked = record.fields["locked"]?.value.intValue == 1
+        self.pinned = record.fields?["pinned"]?.value.intValue == 1
+        self.archived = record.fields?["archived"]?.value.intValue == 1
+        self.trashed = record.fields?["trashed"]?.value.intValue == 1
+        self.locked = record.fields?["locked"]?.value.intValue == 1
 
-        if let ts = record.fields["sf_creationDate"]?.value.intValue {
+        if let ts = record.fields?["sf_creationDate"]?.value.intValue {
             self.creationDate = Date(timeIntervalSince1970: Double(ts) / 1000.0)
         } else {
             self.creationDate = nil
         }
 
-        if let ts = record.fields["sf_modificationDate"]?.value.intValue {
+        if let ts = record.fields?["sf_modificationDate"]?.value.intValue {
             self.modificationDate = Date(timeIntervalSince1970: Double(ts) / 1000.0)
         } else {
             self.modificationDate = nil
@@ -47,7 +47,7 @@ struct CachedNote: Codable {
 
         self.recordChangeTag = record.recordChangeTag
         self.text = text
-        self.hasFiles = record.fields["hasFiles"]?.value.intValue == 1
+        self.hasFiles = record.fields?["hasFiles"]?.value.intValue == 1
     }
 }
 
