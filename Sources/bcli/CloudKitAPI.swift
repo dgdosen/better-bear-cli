@@ -224,7 +224,7 @@ struct CloudKitAPI {
             markdown += "\n" + tags.map { "#\($0)" }.joined(separator: " ")
         }
         if !text.isEmpty {
-            markdown += "\n\n\(text)"
+            markdown += "\n\(text)"
         }
 
         // Build subtitle from first line of body text
